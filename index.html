@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEM중보기도</title>
+<!-- 홈 화면 아이콘 -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TEM중보기도">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FAF8FC">
+<style>
+  html,body{margin:0;height:100%;background:#FAF8FC;overflow:hidden}
+  #app{position:fixed;inset:0;padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  iframe{border:0;width:100%;height:100%;display:block}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FAF8FC;font:15px/1.4 system-ui,sans-serif;color:#5E566A;transition:opacity .3s}
+  #splash img{width:96px;height:96px;border-radius:22px}
+</style>
+</head>
+<body>
+<div id="app"><iframe id="f" title="TEM중보기도" allow="clipboard-write; web-share"></iframe></div>
+<div id="splash"><img src="icon-192.png" alt=""><div>기도제목을 불러오고 있어요…</div></div>
+<script>
+  // ▼ 앱스 스크립트 웹 앱 주소(…/exec)를 여기에 붙여 넣으세요
+  var APP_URL = 'https://script.google.com/macros/s/여기에_배포ID/exec';
+
+  var q = new URLSearchParams(location.search);
+  var src = APP_URL + '?app=1' + (q.get('m') ? '&m=' + encodeURIComponent(q.get('m')) : '');
+  var f = document.getElementById('f');
+  f.onload = function () {
+    var s = document.getElementById('splash');
+    s.style.opacity = '0';
+    setTimeout(function () { s.remove(); }, 300);
+  };
+  f.src = src;
+</script>
+</body>
+</html>
